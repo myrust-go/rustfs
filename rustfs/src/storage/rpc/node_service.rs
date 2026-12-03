@@ -10151,7 +10151,7 @@ mod tests {
         let (disk, mut fi, _) = stage_target_rpc(&fixture).await;
         fi.version_id = None;
         let mut old = fi.clone();
-        old.mod_time = Some(OffsetDateTime::UNIX_EPOCH);
+        old.mod_time = fi.mod_time.map(|time| time - time::Duration::seconds(1));
         old.data = Some(Bytes::from_static(b"previous-rpc-body"));
         disk.write_metadata(bucket, bucket, "destination", old)
             .await
