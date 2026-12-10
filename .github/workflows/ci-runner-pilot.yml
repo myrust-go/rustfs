@@ -43,7 +43,7 @@ concurrency:
 jobs:
   hosted:
     if: github.repository == 'rustfs/rustfs' && github.ref == 'refs/heads/main' && inputs.pool == 'hosted'
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7
@@ -68,7 +68,7 @@ jobs:
   arc:
     if: github.repository == 'rustfs/rustfs' && github.ref == 'refs/heads/main' && inputs.pool == 'arc'
     # Disk and hardware: measure the existing workspace build pool's storage.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7

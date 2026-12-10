@@ -54,7 +54,7 @@ jobs:
   miri:
     name: Miri (pure-Rust UB checks)
     if: github.repository == 'rustfs/rustfs' && (github.event_name == 'schedule' || inputs.jobs == 'all' || inputs.jobs == 'miri')
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 45
     steps:
       - name: Checkout repository
@@ -145,7 +145,7 @@ jobs:
   asan:
     name: AddressSanitizer (ASan)
     if: github.repository == 'rustfs/rustfs' && (github.event_name == 'schedule' || inputs.jobs == 'all' || inputs.jobs == 'asan')
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     steps:
       - name: Checkout repository
@@ -215,7 +215,7 @@ jobs:
   tsan:
     name: ThreadSanitizer (TSan)
     if: github.repository == 'rustfs/rustfs' && (github.event_name == 'schedule' || inputs.jobs == 'all' || inputs.jobs == 'tsan')
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     steps:
       - name: Checkout repository

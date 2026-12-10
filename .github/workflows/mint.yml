@@ -124,7 +124,7 @@ jobs:
     # ci.yml's build-rustfs-debug-binary and reference-parity.yml's
     # build-candidate, reading the ci-dev cache written on sm-standard-4 (and
     # avoiding release-LTO OOM on 16 GB ubuntu-latest).
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -163,7 +163,7 @@ jobs:
     needs: [build-candidate]
     # GitHub-hosted: reliably provides a running Docker daemon + python3.
     # Self-hosted sm-standard-* pods do not provide /var/run/docker.sock.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -423,7 +423,7 @@ jobs:
     name: Compare legacy vs gateway
     needs: [build-candidate, mint]
     if: always() && needs.build-candidate.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7

@@ -53,7 +53,7 @@ jobs:
     name: Build once
     if: github.repository == 'rustfs/rustfs'
     # The runner and cache of ci.yml's build-rustfs-debug-binary.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -105,7 +105,7 @@ jobs:
     needs: [ build ]
     # Retains ARC workspace_root/image for ci_test_artifact.py verify; runs only
     # prebuilt binaries, so sm-standard-2 suffices instead of 14-CPU sm-standard-4.
-    runs-on: sm-standard-2
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 120
     strategy:
       fail-fast: false

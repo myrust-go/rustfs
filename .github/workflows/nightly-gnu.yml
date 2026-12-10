@@ -47,7 +47,7 @@ jobs:
   resolve-source:
     if: github.repository == 'rustfs/rustfs'
     name: Resolve nightly source
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
@@ -67,7 +67,7 @@ jobs:
   build:
     needs: resolve-source
     name: Build x86_64 GNU
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 150
     env:
       NIGHTLY_BUILD_REF: ${{ needs.resolve-source.outputs.source_ref }}
@@ -655,7 +655,7 @@ jobs:
   kms-vault-lane:
     needs: resolve-source
     name: KMS live Vault lane
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 90
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -755,7 +755,7 @@ jobs:
   kms-vault-ha-failover:
     needs: resolve-source
     name: KMS Vault HA failover lane
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"

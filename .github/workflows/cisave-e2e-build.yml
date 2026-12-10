@@ -1,0 +1,54 @@
+name: CIsave E2E RustFS Compile Verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: "1"
+
+jobs:
+  cisave-rustfs-compile-e2e:
+    name: RustFS Core Compile & Test (CIsave 4 vCPU)
+    runs-on: cisave-4vcpu-ubuntu-2404
+    timeout-minutes: 30
+    steps:
+      - name: Verify CIsave runner environment
+        run: |
+          echo "=== CIsave Runner Identity ==="
+          echo "RUNNER_NAME=${RUNNER_NAME:-unknown}"
+          echo "RUNNER_OS=${RUNNER_OS:-unknown}"
+          echo "RUNNER_ARCH=${RUNNER_ARCH:-unknown}"
+          uname -a
+          nproc
+          free -h
+          df -h /
+
+      - name: Checkout myrust-go/rustfs
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compile core RustFS workspace crates
+        run: |
+          rustc --version
+          cargo --version
+          cargo build --locked \
+            -p rustfs-checksums \
+            -p rustfs-credentials \
+            -p rustfs-utils \
+            -p rustfs-config
+
+      - name: Run RustFS unit tests
+        run: |
+          cargo test --locked \
+            -p rustfs-checksums \
+            -p rustfs-credentials \
+            -p rustfs-utils

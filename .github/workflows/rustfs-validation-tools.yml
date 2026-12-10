@@ -57,7 +57,7 @@ permissions:
 jobs:
   manager-native-regressions:
     if: ${{ inputs.build_manager_native }}
-    runs-on: ubuntu-22.04
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 180
     env:
       CANDIDATE_SHA: ${{ inputs.candidate_sha }}
@@ -121,7 +121,7 @@ jobs:
 
   native-heal-regressions:
     if: ${{ inputs.build_native_heal }}
-    runs-on: ubuntu-22.04
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 180
     env:
       CANDIDATE_SHA: ${{ inputs.candidate_sha }}
@@ -227,7 +227,7 @@ jobs:
           if-no-files-found: warn
 
   heal-metadata-inspector:
-    runs-on: ubuntu-22.04
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 30
     env:
       CANDIDATE_SHA: ${{ inputs.candidate_sha }}

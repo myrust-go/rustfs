@@ -8,3 +8,4 @@ self-hosted-runner:
     - smoke-testing
     - pf-testing
     - rdma
+    - cisave-4vcpu-ubuntu-2404

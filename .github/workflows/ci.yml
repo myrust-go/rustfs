@@ -256,7 +256,7 @@ jobs:
     needs: [ quick-checks, classify-changes ]
     # Reads the ci-dev cache that cache-warm.yml writes on this image, and the
     # all-targets check of the workspace does not fit a hosted runner's disk.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -310,7 +310,7 @@ jobs:
     name: Workspace Lint and Build
     if: contains(fromJSON('["full", "e2e"]'), needs.classify-changes.outputs.mode) && (github.event_name != 'pull_request' || github.event.action != 'closed')
     needs: [ quick-checks, classify-changes ]
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 120
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -413,7 +413,7 @@ jobs:
     # instead of the 14-CPU sm-standard-4 builder pod.
     # Full mode runs archive extraction, the 75m workspace suite, the 80m
     # serial ILM suite, and Vector KMS verification under their own step budgets.
-    runs-on: sm-standard-2
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 180
     env:
       CI_PACKAGES: ${{ needs.classify-changes.outputs.packages }}
@@ -535,7 +535,7 @@ jobs:
     name: Production DST (ecstore)
     if: needs.classify-changes.outputs.mode == 'full' && (github.event_name != 'pull_request' || github.event.action != 'closed')
     needs: [ quick-checks, classify-changes ]
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     steps:
       - name: Reclaim hosted runner disk space
@@ -587,7 +587,7 @@ jobs:
     name: Connect Feature Boundaries
     if: needs.classify-changes.outputs.mode == 'full' && needs.classify-changes.outputs.connect != 'false' && contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name)
     needs: [ quick-checks, classify-changes ]
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 90
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -641,7 +641,7 @@ jobs:
     if: needs.classify-changes.outputs.mode == 'full' && contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name)
     needs: [ quick-checks, classify-changes ]
     # This builds the RustFS library test target, which exceeds hosted-runner disk capacity.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -710,7 +710,7 @@ jobs:
     # Nightly schedule and manual dispatch only. This lane does not gate a merge.
     if: needs.classify-changes.outputs.mode == 'full' && contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name)
     needs: [ quick-checks, classify-changes ]
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 90
     strategy:
       # Preserve independent results when one protocol fails, so diagnosis
@@ -791,7 +791,7 @@ jobs:
     name: Build RustFS Debug Binary
     if: contains(fromJSON('["full", "e2e"]'), needs.classify-changes.outputs.mode) && (github.event_name != 'pull_request' || github.event.action != 'closed')
     needs: [ quick-checks, classify-changes ]
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -904,7 +904,7 @@ jobs:
     # the probe succeeds and the tests exercise the real UringBackend/FdCache/
     # latch paths instead of the StdBackend fallback (rustfs/backlog#1179). The
     # self-hosted sm-standard runners cannot guarantee this.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - name: Checkout repository
@@ -970,7 +970,7 @@ jobs:
     needs: [ build-rustfs-debug-binary ]
     # Retains ARC workspace_root/image for ci_test_artifact.py verify; runs only
     # prebuilt binaries, so sm-standard-2 suffices instead of 14-CPU sm-standard-4.
-    runs-on: sm-standard-2
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7
@@ -1011,7 +1011,7 @@ jobs:
     needs: [ build-rustfs-debug-binary ]
     # Retains ARC workspace_root/image for ci_test_artifact.py verify; runs only
     # prebuilt binaries, so sm-standard-2 suffices instead of 14-CPU sm-standard-4.
-    runs-on: sm-standard-2
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - name: Checkout repository
@@ -1149,7 +1149,7 @@ jobs:
     needs: [ build-rustfs-debug-binary ]
     # Retains ARC workspace_root/image for ci_test_artifact.py verify; runs only
     # prebuilt binaries, so sm-standard-2 suffices instead of 14-CPU sm-standard-4.
-    runs-on: sm-standard-2
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 55
     steps:
       - name: Checkout repository
@@ -1333,7 +1333,7 @@ jobs:
   s3-implemented-tests:
     name: S3 Implemented Tests
     needs: [ build-rustfs-debug-binary ]
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     steps:
       - name: Checkout repository
@@ -1398,7 +1398,7 @@ jobs:
     # already waits on e2e-tests — finishes later anyway, so a green PR's total
     # wall clock is unchanged.
     needs: [ build-rustfs-debug-binary ]
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - name: Checkout repository

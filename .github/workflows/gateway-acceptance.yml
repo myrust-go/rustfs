@@ -60,7 +60,7 @@ defaults:
 jobs:
   plan:
     name: Read the gateway pin
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 5
     outputs:
       gateway-rev: ${{ steps.pin.outputs.rev }}
@@ -79,7 +79,7 @@ jobs:
     name: Build candidate binary
     # The same debug build as ci.yml's build-rustfs-debug-binary, reading the
     # ci-dev cache written on sm-standard-4.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -117,7 +117,7 @@ jobs:
     needs: [ plan ]
     # The gateway workspace builds with its own rust-toolchain.toml, which rustup
     # installs on first use; nothing here names a toolchain.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     steps:
       - name: Checkout rustfs/gateway at the pinned rev
@@ -151,7 +151,7 @@ jobs:
     needs: [ plan, build-candidate, build-gateway-tools ]
     # GitHub-hosted like the s3-tests targets of reference-parity.yml: the job
     # only runs prebuilt binaries and the pinned clients, none of which needs Docker.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     # About 3x the 15 minutes the job took in run 43325101234 (client install about
     # 8, matrix about 3, corpus about 3), so a hung server costs 45 runner minutes, not more.
     timeout-minutes: 45
@@ -388,7 +388,7 @@ jobs:
   capture-corpus:
     name: Capture wire samples (selected E2E and Ceph tests)
     needs: [ plan, build-gateway-tools ]
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 120
     steps:
       - name: Checkout repository

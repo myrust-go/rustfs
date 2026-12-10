@@ -81,7 +81,7 @@ defaults:
 jobs:
   plan:
     name: Plan parity targets
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 5
     outputs:
       targets: ${{ steps.targets.outputs.targets }}
@@ -103,7 +103,7 @@ jobs:
     name: Build candidate binary
     # Critical-path CPU and cache ownership: the same debug build as ci.yml's
     # build-rustfs-debug-binary, reading the ci-dev cache written on sm-standard-4.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -139,7 +139,7 @@ jobs:
   s3tests:
     name: s3-tests (${{ matrix.target.name }})
     needs: [ plan, build-candidate ]
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 75
     strategy:
       fail-fast: false
@@ -271,7 +271,7 @@ jobs:
     needs: [ build-candidate ]
     # Compiles the e2e_test harness against the ci-dev cache like the other
     # sm-standard-4 jobs; the candidate server itself is the downloaded artifact.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 90
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -414,7 +414,7 @@ jobs:
     name: Compare targets
     needs: [ plan, s3tests ]
     if: always() && needs.plan.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Checkout repository

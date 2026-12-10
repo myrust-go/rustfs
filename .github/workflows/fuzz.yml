@@ -95,7 +95,7 @@ jobs:
   select-targets:
     name: Select Fuzz and Mutant Scope
     if: github.repository == 'rustfs/rustfs'
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     outputs:
       applicable: ${{ steps.select.outputs.applicable }}
@@ -221,7 +221,7 @@ jobs:
       needs.select-targets.outputs.applicable == 'true' &&
       needs.select-targets.outputs.has_targets == 'true'
     # Self-hosted runner required: nightly libFuzzer builds exceed hosted disk budget.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     # Full validation builds one instrumented dependency graph per runner.
     strategy:
       fail-fast: false
@@ -304,7 +304,7 @@ jobs:
           (github.event.inputs.profile == 'smoke' || github.event.inputs.profile == 'both'))
       )
     # Runs only the downloaded prebuilt binary on matching Ubuntu 24.04 x86_64; needs no Cargo cache or self-hosted disk.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -361,7 +361,7 @@ jobs:
       needs.select-targets.outputs.applicable == 'true' &&
       needs.select-targets.outputs.run_mutants == 'true'
     # Self-hosted runner required: builds rustfs + rustfs-notify test targets.
-    runs-on: sm-standard-4
+    runs-on: cisave-4vcpu-ubuntu-2404
     # Allow for three rustfs builds, two notify builds, runner setup and test execution.
     timeout-minutes: 270
     env:
@@ -415,7 +415,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' &&
         (github.event.inputs.profile == 'nightly' || github.event.inputs.profile == 'both')))
     # Runs only the downloaded prebuilt binary on matching Ubuntu 24.04 x86_64; needs no Cargo cache or self-hosted disk.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -468,7 +468,7 @@ jobs:
     name: Security Input Gate Verdict
     needs: [select-targets, fuzz-build, pr-fuzz-smoke, rejection-mutants]
     if: github.repository == 'rustfs/rustfs' && always() && inputs.mode != ''
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Verify selected jobs succeeded without cancellation or skip

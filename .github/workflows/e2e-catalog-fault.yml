@@ -18,7 +18,7 @@ jobs:
     # container pods (`sm-standard-4`) reject. Reclaiming preinstalled SDK space
     # keeps the Lance/RustFS worker build within the VM disk budget, and 240m
     # covers the 212m serial nextest slow-timeout envelope across 900s scenarios.
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 240
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
