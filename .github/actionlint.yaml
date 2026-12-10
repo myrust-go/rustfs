@@ -9,3 +9,4 @@ self-hosted-runner:
     - pf-testing
     - rdma
     - cisave-4vcpu-ubuntu-2404
+    - cisave-8vcpu-ubuntu-2404
