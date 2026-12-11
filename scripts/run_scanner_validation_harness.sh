@@ -253,7 +253,7 @@ finalize_host_telemetry() {
   local run_status="${1:-0}" index pid status write_status=0
 
   if [[ ${#TELEMETRY_PIDS[@]} -eq 0 ]]; then
-    return
+    return 0
   fi
 
   local collector_pids=("${TELEMETRY_PIDS[@]}")
@@ -402,7 +402,7 @@ wait_capture_requests() {
 
 stop_capture_requests() {
   local pid
-  if [[ ${#CAPTURE_PIDS[@]} -eq 0 ]]; then return; fi
+  if [[ ${#CAPTURE_PIDS[@]} -eq 0 ]]; then return 0; fi
   for pid in "${CAPTURE_PIDS[@]}"; do
     kill "$pid" 2>/dev/null || true
   done
