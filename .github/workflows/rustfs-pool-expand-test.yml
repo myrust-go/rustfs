@@ -86,7 +86,7 @@ jobs:
   # Pool expansion owns an independent reusable suite.
   pool-expansion-test:
     name: Pool expansion / decommission test
-    runs-on: smoke-testing
+    runs-on: cisave-4vcpu-ubuntu-2404
     # Leave setup and finalizer headroom beyond the default 240-minute test.
     timeout-minutes: 360
     if: ${{ inputs.chain_manifest != '' || github.event_name == 'workflow_dispatch' }}

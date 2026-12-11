@@ -108,7 +108,7 @@ class RunnerInspectionTests(unittest.TestCase):
         workflow = Path(__file__).resolve().parents[1] / ".github/workflows/rustfs-functional-chain.yml"
         source = workflow.read_text()
         job = source.split("  validation-runner-inspection:\n", 1)[1].split("  validation-package-request:", 1)[0]
-        self.assertIn("runs-on: ubuntu-latest", job)
+        self.assertIn("runs-on: cisave-2vcpu-4gb-ubuntu-2404", job)
         self.assertIn("timeout-minutes: 10", job)
         self.assertIn("RUNNER_INSPECTION_INPUTS: ${{ toJSON(inputs) }}", job)
         self.assertIn("if: ${{ always() }}", job)

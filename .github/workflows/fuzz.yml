@@ -528,7 +528,7 @@ jobs:
     # job fails. Alerts only for scheduled (nightly) runs (backlog#1149
     # ci-8); PR and manual dispatch failures are already watched by a human.
     if: github.repository == 'rustfs/rustfs' && always() && inputs.mode == '' && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

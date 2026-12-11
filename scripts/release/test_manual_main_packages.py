@@ -316,8 +316,8 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("dist/*", text)
         self.assertIn("retention-days: 30", text)
         self.assertIn("compression-level: 0", text)
-        self.assertIn("sm-standard-4", text)
-        self.assertIn("ubicloud-standard-16-arm", text)
+        self.assertIn("cisave-8vcpu-ubuntu-2404", text)
+        self.assertIn("cisave-8vcpu-arm64-ubuntu-2404", text)
         names = re.findall(r"^      - name: (.+)$", text, re.M)
         self.assertLess(names.index("Checkout the pinned source commit"),
                         names.index("Checkout packaging recipe"))

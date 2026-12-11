@@ -48,7 +48,7 @@ env:
 
 jobs:
   storage-test:
-    runs-on: smoke-testing
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 60
     if: ${{ inputs.chain_manifest != '' || github.event_name == 'workflow_dispatch' }}
     steps:

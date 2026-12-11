@@ -726,8 +726,9 @@ def check_advisories_lane(jobs: dict) -> list[str]:
     """Keep security-advisories running the shared fail-closed checker without clock overrides."""
     errors = []
     block = jobs.get(ADVISORIES_JOB, {})
-    if block.get("runs-on") != "ubuntu-latest":
-        errors.append(f"{ADVISORIES_JOB} must run on ubuntu-latest")
+    advisories_runner = str(block.get("runs-on") or "")
+    if advisories_runner != "ubuntu-latest" and not advisories_runner.startswith("cisave-"):
+        errors.append(f"{ADVISORIES_JOB} must run on ubuntu-latest or cisave-*")
     steps = [step for step in block.get("steps", []) if ADVISORIES_COMMAND in step.get("run", "")]
     if len(steps) != 1 or "if" in steps[0]:
         errors.append(f"{ADVISORIES_JOB} must unconditionally run {ADVISORIES_COMMAND}")
@@ -780,8 +781,9 @@ def check_production_dst_lane(jobs: dict) -> list[str]:
     block = jobs.get(PRODUCTION_DST_JOB, {})
     if block.get("name") != "Production DST (ecstore)":
         errors.append(f"{PRODUCTION_DST_JOB} must keep stable display name 'Production DST (ecstore)'")
-    if block.get("runs-on") != "ubuntu-latest":
-        errors.append(f"{PRODUCTION_DST_JOB} must run on ubuntu-latest")
+    dst_runner = str(block.get("runs-on") or "")
+    if dst_runner != "ubuntu-latest" and not dst_runner.startswith("cisave-"):
+        errors.append(f"{PRODUCTION_DST_JOB} must run on ubuntu-latest or cisave-*")
     steps = block.get("steps", [])
     clippy_steps = [step for step in steps if any(PRODUCTION_DST_CLIPPY_COMMAND in line for line in _active_shell_lines(step.get("run", "")))]
     if len(clippy_steps) != 1 or "if" in clippy_steps[0]:

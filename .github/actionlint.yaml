@@ -8,5 +8,25 @@ self-hosted-runner:
     - smoke-testing
     - pf-testing
     - rdma
+    - cisave-1vcpu-1gb-ubuntu-2404
+    - cisave-1vcpu-1gb-arm64-ubuntu-2404
+    - cisave-2vcpu-2gb-ubuntu-2404
+    - cisave-2vcpu-2gb-arm64-ubuntu-2404
+    - cisave-2vcpu-4gb-ubuntu-2404
+    - cisave-2vcpu-4gb-arm64-ubuntu-2404
+    - cisave-2vcpu-ubuntu-2404
+    - cisave-2vcpu-arm64-ubuntu-2404
+    - cisave-4vcpu-8gb-ubuntu-2404
+    - cisave-4vcpu-8gb-arm64-ubuntu-2404
     - cisave-4vcpu-ubuntu-2404
+    - cisave-4vcpu-arm64-ubuntu-2404
+    - cisave-8vcpu-16gb-ubuntu-2404
+    - cisave-8vcpu-16gb-arm64-ubuntu-2404
     - cisave-8vcpu-ubuntu-2404
+    - cisave-8vcpu-arm64-ubuntu-2404
+    - cisave-16vcpu-32gb-ubuntu-2404
+    - cisave-16vcpu-32gb-arm64-ubuntu-2404
+    - cisave-16vcpu-ubuntu-2404
+    - cisave-16vcpu-arm64-ubuntu-2404
+    - cisave-32vcpu-64gb-ubuntu-2404
+    - cisave-32vcpu-64gb-arm64-ubuntu-2404

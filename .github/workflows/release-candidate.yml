@@ -21,7 +21,7 @@ concurrency:
 jobs:
   freeze:
     if: github.repository == 'rustfs/rustfs' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 15
     outputs:
       manifest: ${{ steps.freeze.outputs.manifest }}
@@ -52,7 +52,7 @@ jobs:
       platforms: linux
   upgrade:
     needs: [freeze, linux]
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 150
     env:
       RUSTUP_TOOLCHAIN: ${{ fromJson(needs.freeze.outputs.manifest).toolchain }}
@@ -105,7 +105,7 @@ jobs:
           retention-days: 7
   seal-linux:
     needs: [freeze, linux, upgrade]
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7

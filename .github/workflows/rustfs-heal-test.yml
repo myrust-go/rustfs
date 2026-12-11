@@ -54,7 +54,7 @@ env:
 
 jobs:
   heal-test:
-    runs-on: smoke-testing
+    runs-on: cisave-4vcpu-ubuntu-2404
     # 90-minute heal run (see the step below) plus setup, report and cleanup.
     timeout-minutes: 120
     # Standalone manual run, or one link of the nightly functional chain

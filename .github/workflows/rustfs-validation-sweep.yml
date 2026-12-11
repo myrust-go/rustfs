@@ -75,7 +75,7 @@ env:
 jobs:
   sweep:
     if: github.repository == 'rustfs/rustfs'
-    runs-on: smoke-testing
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 150
     steps:
       - name: Checkout chain tooling
@@ -442,7 +442,7 @@ jobs:
     # issue instead of leaving it in the Actions tab.
     needs: [sweep]
     if: github.repository == 'rustfs/rustfs' && (always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure'))
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

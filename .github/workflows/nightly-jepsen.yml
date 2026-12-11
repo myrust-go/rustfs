@@ -63,7 +63,7 @@ jobs:
          github.event.workflow_run.conclusion == 'success')
       )
     name: Resolve nightly candidate
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     outputs:
       candidate_url: ${{ steps.resolve.outputs.candidate_url }}
@@ -109,7 +109,7 @@ jobs:
       github.event.workflow_run.event == 'schedule' &&
       github.event.workflow_run.conclusion == 'success' &&
       (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

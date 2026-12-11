@@ -511,7 +511,7 @@ class WorkflowContractTests(unittest.TestCase):
         teardown = text[text.index("performance-cluster-teardown:"):]
         self.assertIn("needs: performance-test", teardown)
         self.assertIn("if: ${{ always() && needs.performance-test.result != 'skipped' }}", teardown)
-        self.assertIn("runs-on: pf-testing", teardown)
+        self.assertIn("runs-on: cisave-8vcpu-ubuntu-2404", teardown)
         self.assertIn("timeout-minutes: 30", teardown)
         self.assertIn("python3 scripts/performance_vmss.py down", teardown)
         self.assertIn("cancel-in-progress: false", text)

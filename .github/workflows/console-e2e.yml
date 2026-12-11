@@ -48,7 +48,7 @@ jobs:
   console-e2e:
     if: github.repository == 'rustfs/rustfs'
     name: Console UI E2E (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: cisave-4vcpu-ubuntu-2404
     timeout-minutes: 25
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"

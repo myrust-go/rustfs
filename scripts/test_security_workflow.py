@@ -1305,7 +1305,7 @@ class TableSuiteTests(unittest.TestCase):
     def test_workflow_wiring(self) -> None:
         source = (self.ROOT / ".github/workflows/rustfs-table-test.yml").read_text()
         self.assertIn("group: rustfs-shared-functional-tests-v2", source)
-        self.assertIn("runs-on: smoke-testing", source)
+        self.assertIn("runs-on: cisave-4vcpu-ubuntu-2404", source)
         # New gate semantics: case failures stay green, harness breakdowns red.
         self.assertRegex(source, r"(?m)^        continue-on-error: true")
         self.assertIn("HARNESS_OK", source)

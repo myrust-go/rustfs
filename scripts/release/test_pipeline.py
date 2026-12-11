@@ -467,10 +467,10 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(env["EVENT_NAME"], "${{ github.event_name }}")
         self.assertEqual(env["EVENT_SCHEDULE"], "${{ github.event.schedule }}")
         linux = [
-            ("linux-x86_64-musl", "sm-standard-4"),
-            ("linux-aarch64-musl", "ubicloud-standard-16-arm"),
-            ("linux-x86_64-gnu", "sm-standard-4"),
-            ("linux-aarch64-gnu", "ubicloud-standard-16-arm"),
+            ("linux-x86_64-musl", "cisave-8vcpu-ubuntu-2404"),
+            ("linux-aarch64-musl", "cisave-8vcpu-arm64-ubuntu-2404"),
+            ("linux-x86_64-gnu", "cisave-8vcpu-ubuntu-2404"),
+            ("linux-aarch64-gnu", "cisave-8vcpu-arm64-ubuntu-2404"),
         ]
         desktop = [("macos-aarch64", "macos-latest-xlarge"), ("windows-x86_64", "windows-latest")]
 
@@ -512,7 +512,7 @@ class WorkflowContractTests(unittest.TestCase):
         custom, custom_out = select("workflow_dispatch", "linux-x86_64-musl,macos-aarch64", has_input="true")
         self.assertEqual(custom.returncode, 0, custom.stderr)
         self.assertEqual(custom_out["selected"], "linux-x86_64-musl,macos-aarch64")
-        self.assertEqual(rows(custom_out), [("linux-x86_64-musl", "sm-standard-4"), ("macos-aarch64", "macos-latest-xlarge")])
+        self.assertEqual(rows(custom_out), [("linux-x86_64-musl", "cisave-8vcpu-ubuntu-2404"), ("macos-aarch64", "macos-latest-xlarge")])
         for event, raw, expected in (("workflow_call", "linux", linux), ("workflow_call", "desktop", desktop)):
             called, called_out = select(event, raw, has_input="true")
             self.assertEqual(called.returncode, 0, called.stderr)

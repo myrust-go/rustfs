@@ -68,7 +68,7 @@ jobs:
   cancel-closed-pr-runs:
     name: Cancel Closed PR Runs
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Explain cancellation run
@@ -77,7 +77,7 @@ jobs:
   classify-changes:
     name: Select CI scope
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read
@@ -136,7 +136,7 @@ jobs:
   typos:
     name: Typos
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7
@@ -157,7 +157,7 @@ jobs:
   quick-checks:
     name: Quick Checks
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -174,7 +174,7 @@ jobs:
   security-advisories:
     name: Security Advisories
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -1469,7 +1469,7 @@ jobs:
       - s3-implemented-tests
       - s3-lifecycle-behavior-tests
       - e2e-full
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7
@@ -1507,7 +1507,7 @@ jobs:
     if: >-
       always() && github.event_name == 'schedule' &&
       (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

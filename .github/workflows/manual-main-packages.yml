@@ -50,7 +50,7 @@ jobs:
   prepare:
     name: Resolve source and version
     if: github.repository == 'rustfs/rustfs'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 15
     outputs:
       source_sha: ${{ steps.source.outputs.source_sha }}
@@ -129,9 +129,9 @@ jobs:
     name: Package RustFS (${{ matrix.target_id }})
     needs: prepare
     if: github.repository == 'rustfs/rustfs'
-    # x86_64 uses sm-standard-4, the official release compile pool: the workspace
+    # x86_64 uses cisave-8vcpu-ubuntu-2404, the CIsave release compile pool: the workspace
     # release build needs that disk (placement rule: disk) and reads build.yml's
-    # cache without writing it. aarch64 uses ubicloud-standard-16-arm so the
+    # cache without writing it. aarch64 uses cisave-8vcpu-arm64-ubuntu-2404 so the
     # packaged binary and console smoke execute natively (placement rule: hardware).
     runs-on: ${{ matrix.os }}
     timeout-minutes: 210
@@ -188,7 +188,7 @@ jobs:
         with:
           rust-version: ${{ needs.prepare.outputs.toolchain }}
           target: ${{ matrix.target }}
-          cache-shared-key: build-${{ matrix.target }}${{ matrix.glibc && format('-glibc-{0}', matrix.glibc) || '' }}${{ matrix.os == 'ubicloud-standard-16-arm' && '-ubicloud-arm' || '' }}
+          cache-shared-key: build-${{ matrix.target }}${{ matrix.glibc && format('-glibc-{0}', matrix.glibc) || '' }}${{ matrix.os == 'cisave-8vcpu-arm64-ubuntu-2404' && '-cisave-arm' || '' }}
           # build.yml owns this key. This job only restores it.
           cache-save-if: 'false'
           install-cross-tools: ${{ matrix.cross }}

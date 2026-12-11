@@ -440,7 +440,7 @@ class ValidationPackageTests(unittest.TestCase):
         self.assertNotIn("secrets.", build)
         self.assertNotIn("id-token: write", build)
         self.assertIn("needs: [resolve-source, build]", publish)
-        self.assertIn("runs-on: ubuntu-latest", publish)
+        self.assertIn("runs-on: cisave-4vcpu-ubuntu-2404", publish)
         for forbidden in ("actions/checkout@", "actions/cache@", "uses: ./", "needs.build.outputs", "cargo ", "dpkg", "source "):
             with self.subTest(forbidden=forbidden): self.assertNotIn(forbidden, publish)
         name = "name: validation-package-bytes-${{ github.run_id }}-${{ github.run_attempt }}"

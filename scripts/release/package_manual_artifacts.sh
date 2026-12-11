@@ -116,10 +116,10 @@ choice = sys.argv[1]
 # Linux rows match the release matrix in .github/workflows/build.yml.
 # arch, libc, and build_os are the packaging names for those same rows.
 rows = [
-    {"target_id": "linux-x86_64-musl", "os": "cisave-4vcpu-ubuntu-2404", "target": "x86_64-unknown-linux-musl", "cross": False, "platform": "linux", "rustflags": "", "features": "", "glibc": "", "arch": "x86_64", "libc": "musl", "build_os": "linux-x86_64"},
-    {"target_id": "linux-aarch64-musl", "os": "ubicloud-standard-16-arm", "target": "aarch64-unknown-linux-musl", "cross": False, "platform": "linux", "rustflags": "", "features": "", "glibc": "", "arch": "aarch64", "libc": "musl", "build_os": "linux-aarch64"},
-    {"target_id": "linux-x86_64-gnu", "os": "cisave-4vcpu-ubuntu-2404", "target": "x86_64-unknown-linux-gnu", "cross": True, "platform": "linux", "rustflags": "", "features": "pyroscope", "glibc": "2.31", "arch": "x86_64", "libc": "gnu", "build_os": "linux-x86_64"},
-    {"target_id": "linux-aarch64-gnu", "os": "ubicloud-standard-16-arm", "target": "aarch64-unknown-linux-gnu", "cross": True, "platform": "linux", "rustflags": "", "features": "pyroscope", "glibc": "2.31", "arch": "aarch64", "libc": "gnu", "build_os": "linux-aarch64"},
+    {"target_id": "linux-x86_64-musl", "os": "cisave-8vcpu-ubuntu-2404", "target": "x86_64-unknown-linux-musl", "cross": False, "platform": "linux", "rustflags": "", "features": "", "glibc": "", "arch": "x86_64", "libc": "musl", "build_os": "linux-x86_64"},
+    {"target_id": "linux-aarch64-musl", "os": "cisave-8vcpu-arm64-ubuntu-2404", "target": "aarch64-unknown-linux-musl", "cross": False, "platform": "linux", "rustflags": "", "features": "", "glibc": "", "arch": "aarch64", "libc": "musl", "build_os": "linux-aarch64"},
+    {"target_id": "linux-x86_64-gnu", "os": "cisave-8vcpu-ubuntu-2404", "target": "x86_64-unknown-linux-gnu", "cross": True, "platform": "linux", "rustflags": "", "features": "pyroscope", "glibc": "2.31", "arch": "x86_64", "libc": "gnu", "build_os": "linux-x86_64"},
+    {"target_id": "linux-aarch64-gnu", "os": "cisave-8vcpu-arm64-ubuntu-2404", "target": "aarch64-unknown-linux-gnu", "cross": True, "platform": "linux", "rustflags": "", "features": "pyroscope", "glibc": "2.31", "arch": "aarch64", "libc": "gnu", "build_os": "linux-aarch64"},
 ]
 if choice == "all":
     selected = rows

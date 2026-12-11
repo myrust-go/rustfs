@@ -73,7 +73,7 @@ env:
 
 jobs:
   fault-tolerance-matrix:
-    runs-on: smoke-testing
+    runs-on: cisave-4vcpu-ubuntu-2404
     # The full 38-combination sweep takes 3-5h; 360 is the runner job ceiling.
     timeout-minutes: 360
     steps:

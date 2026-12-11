@@ -909,8 +909,12 @@ def check_production_dst_wiring(root: Path) -> list[str]:
         job = yaml_block(jobs, "production-dst", 2)
         require(job is not None, "missing production-dst job in .github/workflows/ci.yml")
         require(
-            any(line.split("#", 1)[0].strip() == "runs-on: ubuntu-latest" for line in job),
-            "production-dst must run on ubuntu-latest",
+            any(
+                line.split("#", 1)[0].strip() == "runs-on: ubuntu-latest"
+                or line.split("#", 1)[0].strip().startswith("runs-on: cisave-")
+                for line in job
+            ),
+            "production-dst must run on ubuntu-latest or cisave-*",
         )
         require(
             not any(re.match(r"    ['\"]?continue-on-error['\"]?\s*:", line) for line in job),
@@ -985,8 +989,12 @@ def check_production_dst_wiring(root: Path) -> list[str]:
         warm_job = yaml_block(warm_jobs or [], "warm-ci-dst", 2)
         require(warm_job is not None, "missing warm-ci-dst job in .github/workflows/cache-warm.yml")
         require(
-            any(line.split("#", 1)[0].strip() == "runs-on: ubuntu-latest" for line in warm_job),
-            "warm-ci-dst must run on ubuntu-latest",
+            any(
+                line.split("#", 1)[0].strip() == "runs-on: ubuntu-latest"
+                or line.split("#", 1)[0].strip().startswith("runs-on: cisave-")
+                for line in warm_job
+            ),
+            "warm-ci-dst must run on ubuntu-latest or cisave-*",
         )
         warm_setup = workflow_step_block(warm_job, "./.github/actions/setup", key="uses")
         require(warm_setup is not None, "warm-ci-dst missing ./.github/actions/setup step")
@@ -7419,7 +7427,7 @@ class SelfTests(unittest.TestCase):
                 ("ignored dst test", PRODUCTION_DST_SOURCE, "#[tokio::test]\nasync fn dst_prod_test1_", "#[tokio::test]\n#[ignore]\nasync fn dst_prod_test1_"),
                 ("extra cfg on dst test", PRODUCTION_DST_SOURCE, "#[tokio::test]\nasync fn dst_prod_test1_", '#[tokio::test]\n#[cfg(feature = "other")]\nasync fn dst_prod_test1_'),
                 ("dropped production-dst job", ".github/workflows/ci.yml", "  production-dst:\n", "  other-dst:\n"),
-                ("non-hosted runner", ".github/workflows/ci.yml", "    name: Production DST (ecstore)\n    if: needs.classify-changes.outputs.mode == 'full' && (github.event_name != 'pull_request' || github.event.action != 'closed')\n    needs: [ quick-checks, classify-changes ]\n    runs-on: ubuntu-latest", "    name: Production DST (ecstore)\n    if: needs.classify-changes.outputs.mode == 'full' && (github.event_name != 'pull_request' || github.event.action != 'closed')\n    needs: [ quick-checks, classify-changes ]\n    runs-on: sm-standard-4"),
+                ("non-hosted runner", ".github/workflows/ci.yml", "    name: Production DST (ecstore)\n    if: needs.classify-changes.outputs.mode == 'full' && (github.event_name != 'pull_request' || github.event.action != 'closed')\n    needs: [ quick-checks, classify-changes ]\n    runs-on: cisave-4vcpu-ubuntu-2404", "    name: Production DST (ecstore)\n    if: needs.classify-changes.outputs.mode == 'full' && (github.event_name != 'pull_request' || github.event.action != 'closed')\n    needs: [ quick-checks, classify-changes ]\n    runs-on: sm-standard-4"),
                 ("dropped required-checks dep", ".github/workflows/ci.yml", "      - workspace-tests\n      - production-dst\n      - core-contract", "      - workspace-tests\n      - core-contract"),
                 ("save cache in ci", ".github/workflows/ci.yml", "          cache-shared-key: ci-dst-hosted\n          cache-save-if: 'false'", "          cache-shared-key: ci-dst-hosted\n          cache-save-if: 'true'"),
                 ("masked clippy failure", ".github/workflows/ci.yml", PRODUCTION_DST_CLIPPY_CMD, f"{PRODUCTION_DST_CLIPPY_CMD} || true"),

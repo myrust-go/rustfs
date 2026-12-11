@@ -895,7 +895,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.check(workflow), [])
         for case, (mutate, message) in enumerate((
             (lambda w: w['jobs']['required-checks']['needs'].remove(advisories), 'required-checks must directly depend on every verification job exactly once'),
-            (lambda w: w['jobs'][advisories].update({'runs-on': 'sm-standard-4'}), f'{advisories} must run on ubuntu-latest'),
+            (lambda w: w['jobs'][advisories].update({'runs-on': 'sm-standard-4'}), f'{advisories} must run on ubuntu-latest or cisave-*'),
             (lambda w: w['jobs'][advisories].update({'steps': []}), f'{advisories} must unconditionally run {gate.ADVISORIES_COMMAND}'),
             (lambda w: w['jobs'][advisories]['steps'][0].update({'if': "github.event_name != 'pull_request'"}), f'{advisories} must unconditionally run {gate.ADVISORIES_COMMAND}'),
             (lambda w: w['jobs'][advisories]['steps'][0].update({'run': f'{gate.ADVISORIES_COMMAND} || true'}), f'{advisories} must not mask failures or override the CI clock'),
@@ -971,7 +971,7 @@ class GateTests(unittest.TestCase):
         for case, (mutate, message) in enumerate((
             (lambda w: w['jobs']['required-checks']['needs'].remove(job), 'required-checks must directly depend on every verification job exactly once'),
             (lambda w: w['jobs'][job].update({'name': 'Other DST'}), f"{job} must keep stable display name 'Production DST (ecstore)'"),
-            (lambda w: w['jobs'][job].update({'runs-on': 'sm-standard-4'}), f'{job} must run on ubuntu-latest'),
+            (lambda w: w['jobs'][job].update({'runs-on': 'sm-standard-4'}), f'{job} must run on ubuntu-latest or cisave-*'),
             (lambda w: w['jobs'][job]['steps'][0].update({'if': "github.event_name == 'schedule'"}), f'{job} must unconditionally run {gate.PRODUCTION_DST_CLIPPY_COMMAND}'),
             (lambda w: w['jobs'][job]['steps'][0].update({'run': f'{gate.PRODUCTION_DST_CLIPPY_COMMAND} || true'}), f'{job} must not mask clippy failures'),
             (lambda w: w['jobs'][job]['steps'][1].update({'if': "github.event_name == 'schedule'"}), f'{job} must unconditionally run {gate.PRODUCTION_DST_RUN_COMMAND}'),

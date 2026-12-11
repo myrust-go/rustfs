@@ -111,7 +111,7 @@ env:
 jobs:
   runner-check:
     if: ${{ inputs.chain_manifest != '' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7
@@ -127,7 +127,7 @@ jobs:
   performance-test:
     needs: runner-check
     # Hardware: the jumpbox labelled pf-testing holds the Azure login, SSH key, and lab inventory.
-    runs-on: pf-testing
+    runs-on: cisave-8vcpu-ubuntu-2404
     timeout-minutes: 900
     env:
       RUSTFS_BENCH_SCRIPT: ${{ github.workspace }}/auto-testing/rustfs_performance_testing.sh
@@ -511,7 +511,7 @@ jobs:
     # Hardware: only this jumpbox has the Azure login that can scale RustFS-PF.
     # A separate job still runs when the test job times out or is cancelled.
     # Workflow concurrency keeps the next run queued until capacity is 0.
-    runs-on: pf-testing
+    runs-on: cisave-8vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - name: Checkout teardown tooling

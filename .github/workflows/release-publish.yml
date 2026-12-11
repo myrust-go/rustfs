@@ -21,7 +21,7 @@ concurrency:
 jobs:
   verify:
     if: github.repository == 'rustfs/rustfs' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 45
     outputs:
       version: ${{ steps.verify.outputs.version }}
@@ -39,7 +39,7 @@ jobs:
         run: python3 scripts/release/publish.py verify --run-id "$COMPLETE_RUN" --digest "$MANIFEST_SHA" --directory sealed
   version:
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 90
     concurrency:
       group: release-version-${{ needs.verify.outputs.version }}
@@ -120,7 +120,7 @@ jobs:
           retention-days: 90
   channels:
     needs: [verify, version]
-    runs-on: ubuntu-latest
+    runs-on: cisave-2vcpu-4gb-ubuntu-2404
     timeout-minutes: 90
     concurrency:
       group: rustfs-release-channels
