@@ -279,7 +279,12 @@ def nextest_case(command, device_manifest_sha256):
     if len(args) != 3 or args[0] != "--exact" or args[2] != "--nocapture":
         raise ValueError("Expected an exact nextest Catalog case")
     target = ROOT / "target"
-    if binary.parent != target / "debug/deps" or not re.fullmatch(r"e2e_test-[0-9a-f]+", binary.name):
+    # Cargo can also place test executables in a per-unit build directory.
+    match = re.fullmatch(r"e2e_test-([0-9a-f]+)", binary.name)
+    if not match or binary.parent not in (
+        target / "debug/deps",
+        target / "debug/build/e2e_test" / match.group(1) / "out",
+    ):
         raise ValueError("Expected the prebuilt e2e_test debug binary")
     manifest = manifest_path(target, "debug")
     if device_manifest_sha256 is not None:

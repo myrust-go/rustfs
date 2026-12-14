@@ -111,6 +111,17 @@ print(json.dumps([os.geteuid(), sys.argv[1:], os.environ.get("RUNNER_SENTINEL"),
         return self.invoke("run", "--", sys.executable, str(self.root / "scripts/e2e_catalog_worker.py"),
                            "ci-case", "--", binary, *args, env=env)
 
+    def test_ci_case_accepts_matching_build_directory_hash(self):
+        binary = Path(self.ci_case_binary())
+        directory = self.manifest.parent / "build/e2e_test/638ac60059cc0460/out"
+        directory.mkdir(parents=True)
+        args = ["--exact", "distributed::catalog_fault_acceptance_test::ordinary", "--nocapture"]
+        mismatched = binary.rename(directory / binary.name)
+        self.assertNotEqual(self.invoke_ci_case(str(mismatched), *args).returncode, 0)
+        matched = mismatched.rename(directory / "e2e_test-638ac60059cc0460")
+        result = self.invoke_ci_case(str(matched), *args)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_ci_case_lists_and_runs_ordinary_cases_as_caller(self):
         binary = self.ci_case_binary()
         case = "distributed::catalog_fault_acceptance_test::catalog_empty_directory_recovers_from_quorum_extra"
